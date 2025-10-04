@@ -1,0 +1,77 @@
+@HomeworkBaseUrl = http://localhost:5073
+
+GET {{HomeworkBaseUrl}}/weatherforecast/
+Accept: application/json
+
+###
+## Home
+GET {{HomeworkBaseUrl}}/
+Accept: application/json
+
+###
+## Tenants
+@TenantId = 00000000-0000-0000-0000-000000000001
+
+# List tenants
+GET {{HomeworkBaseUrl}}/tenants/
+Accept: application/json
+
+###
+# Create tenant
+POST {{HomeworkBaseUrl}}/tenants/
+Content-Type: application/json
+Accept: application/json
+
+{
+	"name": "Acme Corp"
+}
+
+###
+# Get tenant by id
+GET {{HomeworkBaseUrl}}/tenants/{{TenantId}}
+Accept: application/json
+
+###
+## Users
+@UserId = 00000000-0000-0000-0000-000000000000
+
+# List users
+GET {{HomeworkBaseUrl}}/users/
+Accept: application/json
+
+###
+# Get user by id
+GET {{HomeworkBaseUrl}}/users/{{UserId}}
+Accept: application/json
+
+###
+# Create user
+POST {{HomeworkBaseUrl}}/users/
+Content-Type: application/json
+Accept: application/json
+
+{
+	"email": "user1@example.com",
+	"fullName": "User One",
+	"password": "Str0ngP@ss!",
+	"tenantId": "{{TenantId}}"
+}
+
+###
+# Update user
+PUT {{HomeworkBaseUrl}}/users/{{UserId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+	"fullName": "Updated User One",
+	"password": "N3wStr0ngP@ss!",
+	"tenantId": "{{TenantId}}"
+}
+
+###
+# Soft-delete user
+DELETE {{HomeworkBaseUrl}}/users/{{UserId}}
+Accept: application/json
+
+###
